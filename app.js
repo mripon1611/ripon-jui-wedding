@@ -5,7 +5,17 @@ const music=document.createElement('button');music.className='music-control';mus
 async function play(){try{await audio.play();music.classList.add('playing');music.setAttribute('aria-label','Pause music')}catch{music.setAttribute('aria-label','Play music')}}
 music.onclick=()=>{if(audio.paused)play();else{audio.pause();music.classList.remove('playing');music.setAttribute('aria-label','Play music')}};
 document.body.style.overflow='hidden';
-$('a[href="?open=1"]',envelope).onclick=e=>{e.preventDefault();play();envelope.classList.add('opening');document.body.style.overflow='';setTimeout(()=>{envelope.remove();startAutoScroll()},1400)};
+$('a[href="?open=1"]',envelope).onclick=e=>{
+  e.preventDefault();
+  play();
+  envelope.classList.add('opening');
+  document.body.style.overflow='';
+  setTimeout(()=>{
+    document.body.append($('.landing-stars',envelope));
+    envelope.remove();
+    startAutoScroll();
+  },1400);
+};
 const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('revealed');observer.unobserve(e.target)}}),{threshold:.08});
 $$('[data-showcase-root] > section').slice(1).forEach(s=>{s.classList.add('reveal');observer.observe(s)});
 const countdown=$$('*').find(e=>e.children.length===0&&e.textContent==='Calculating...');

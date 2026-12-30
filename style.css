@@ -11,8 +11,9 @@ html{scroll-behavior:smooth}body{margin:0;background:#fcf1e0}button,a,input,text
   background-repeat:repeat-y;
 }
 
-/* Opening-screen stars drift behind the card, with independent soft twinkles. */
+/* Keep the stars behind the opening card, then above the scrolling invitation. */
 .landing-stars{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:1}
+body > .landing-stars{position:fixed;z-index:100;opacity:.8}
 .landing-star{position:absolute;opacity:0;pointer-events:none;will-change:transform,opacity}
 .landing-star svg{display:block;filter:drop-shadow(0 0 4px currentColor);animation:star-twinkle 3.8s ease-in-out var(--twinkle-delay,0s) infinite}
 @keyframes ambient-fall{0%{transform:translate3d(0,-24px,0) rotate(0deg);opacity:0}12%{opacity:.7}50%{transform:translate3d(var(--sway,25px),55vh,0) rotate(80deg);opacity:.55}88%{opacity:.7}100%{transform:translate3d(0,calc(100vh + 60px),0) rotate(160deg);opacity:0}}
