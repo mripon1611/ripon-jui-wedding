@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="88" height="88" viewBox="0 0 88 88">
+<defs><path id="petal" d="M0 -17 Q7 -17 7 -7 Q17 -7 17 0 Q17 7 7 7 Q7 17 0 17 Q-7 17 -7 7 Q-17 7 -17 0 Q-17 -7 -7 -7 Q-7 -17 0 -17Z" fill="none" stroke="#f1c078" stroke-width="1.6"/></defs>
+<g opacity=".22"><use href="#petal" x="22" y="22"/><use href="#petal" x="66" y="66"/><use href="#petal" x="22" y="66"/><use href="#petal" x="66" y="22"/></g>
+<path d="M0 22L22 0 44 22 66 0 88 22 66 44 88 66 66 88 44 66 22 88 0 66 22 44Z M22 44L44 22 66 44 44 66Z" fill="none" stroke="#f1c078" opacity=".18"/>
+</svg>

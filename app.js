@@ -4,10 +4,15 @@ audio.src='assets/music.mp3';audio.loop=true;audio.volume=.45;
 const music=document.createElement('button');music.className='music-control';music.type='button';music.setAttribute('aria-label','Play music');music.textContent='♫';document.body.append(music);
 async function play(){try{await audio.play();music.classList.add('playing');music.setAttribute('aria-label','Pause music')}catch{music.setAttribute('aria-label','Play music')}}
 music.onclick=()=>{if(audio.paused)play();else{audio.pause();music.classList.remove('playing');music.setAttribute('aria-label','Play music')}};
+history.scrollRestoration='manual';
+window.scrollTo(0,0);
 document.body.style.overflow='hidden';
+$('main').inert=true;
 $('a[href="?open=1"]',envelope).onclick=e=>{
   e.preventDefault();
   play();
+  window.scrollTo(0,0);
+  $('main').inert=false;
   envelope.classList.add('opening');
   document.body.style.overflow='';
   setTimeout(()=>{
@@ -18,9 +23,8 @@ $('a[href="?open=1"]',envelope).onclick=e=>{
 };
 const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('revealed');observer.unobserve(e.target)}}),{threshold:.08});
 $$('[data-showcase-root] > section').slice(1).forEach(s=>{s.classList.add('reveal');observer.observe(s)});
-const countdown=$$('*').find(e=>e.children.length===0&&e.textContent==='Calculating...');
+const countdown=$('#countdown');
 function tick(){const remaining=Math.max(0,new Date('2027-01-09T12:00:00+06:00')-Date.now());if(countdown)countdown.innerHTML=`<span class="countdown-grid">${[Math.floor(remaining/86400000),Math.floor(remaining/3600000)%24,Math.floor(remaining/60000)%60,Math.floor(remaining/1000)%60].map((n,i)=>`<span><strong>${String(n).padStart(2,'0')}</strong><small>${['Days','Hours','Minutes','Seconds'][i]}</small></span>`).join('')}</span>`}tick();setInterval(tick,1000);
-$$('a[href*="chungdoi.com"]').forEach(a=>{a.removeAttribute('href');a.textContent='With love, Ripon & Jui'});
 
 // Keep a fractional position: rounding a sub-pixel increment each frame can stall scrolling.
 let autoScrolling=false,scrollFrame=0,previousTime=0,scrollPosition=0;
