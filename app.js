@@ -35,7 +35,7 @@ function advanceScroll(time){
   if(previousTime){
     const elapsed=Math.min(time-previousTime,64);
     const end=Math.max(0,document.documentElement.scrollHeight-window.innerHeight);
-    scrollPosition=Math.min(end,scrollPosition+elapsed*.038);
+    scrollPosition=Math.min(end,scrollPosition+elapsed*.045);
     window.scrollTo({top:scrollPosition,behavior:'instant'});
     if(scrollPosition>=end){stopAutoScroll();return;}
   }
