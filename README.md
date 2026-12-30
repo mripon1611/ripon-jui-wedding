@@ -1,6 +1,6 @@
 # Ripon & Jui — Wedding Invitation
 
-Responsive wedding invitation for Friday, 8 January 2027, at 3:00 PM Bangladesh time.
+Responsive wedding invitation for Saturday, 9 January 2027, at 12:00 PM Bangladesh time.
 
 ## Run locally
 
@@ -16,9 +16,7 @@ GitHub Pages serves this repository from the root of the main branch.
 
 ## Editing
 
-- `index.html`: names, family, date, venue and calendar event.
+- `index.html`: names, family, date, venue and calendar.
 - `style.css`: presentation and animations.
-- `app.js`: music, auto-scroll, countdown and RSVP.
+- `app.js`: music, auto-scroll and countdown.
 - `assets/`: images, fonts and background music.
-
-RSVP responses are stored only on the visitor's device.
